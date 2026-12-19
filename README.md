@@ -1,54 +1,33 @@
-<h1 align="center">Abhyudaya B Tharakan</h1>
+# Abhyudaya B Tharakan
 
-<p align="center">
-  <strong>Technical Lead · Sole 0-to-1 Production Systems Builder · Agent Evaluation &amp; Guardrails · LLM Infrastructure</strong>
-</p>
+I'm an applied AI engineer and technical lead based in India. I build tools to check the work of coding agents. As a consultant, I also build and run teacher assessment software for Himachal Pradesh.
 
-<p align="center">
-  I build evaluation and verification tools for AI agents, multi-provider LLM infrastructure, and production teacher assessment and training systems for Himachal Pradesh's education department.
-</p>
+**Open to applied AI and forward deployed engineering roles.** [Email me](mailto:talksto@abhyu.in) · [LinkedIn](https://www.linkedin.com/in/alovestocode/) · [Portfolio](https://www.abhyu.in/)
 
-<p align="center">
-  <a href="https://abhyu.in">Portfolio</a> ·
-  <a href="https://linkedin.com/in/alovestocode">LinkedIn</a> ·
-  <a href="mailto:talksto@abhyu.in">talksto@abhyu.in</a>
-</p>
+## When is a coding agent actually done?
 
----
+I built [UntilProven](https://github.com/ALikesToCode/UntilProven) to check the evidence behind a completion claim. It runs from the command line, in Claude Code and in Jira.
 
-## AI systems, agent evaluation, and infrastructure
+I ran five coding agents on 30 Python tasks. Of 149 runs that claimed success, **11 failed hidden tests**. When I checked the grader, five failures hinged on ambiguous requirements. For instance, should joining an empty path with `a` give `a` or `/a`? [The test expected `a`](https://github.com/ALikesToCode/UntilProven/blob/main/benchmark/tasks/t30_normpath/hidden/disputed.json). I published the results with and without the disputed tests.
 
-| Project | What it does | Built with |
-|---|---|---|
-| **[proof-of-done](https://github.com/ALikesToCode/proof-of-done)** *(MIT)* | Verification gate for coding agents (CLI, Claude Code hook, Atlassian Forge Jira validator) gating Done transitions on verified acceptance criteria and invalidating stale commit-linked evidence; includes 150-run (30 tasks) hidden-test and separate ControlArena benchmarks | TypeScript, Node.js, Atlassian Forge, ControlArena, Inspect AI |
-| **[MultiLLM-Proxy](https://github.com/ALikesToCode/MultiLLM-Proxy)** | Self-hosted OpenAI/Anthropic-compatible LLM gateway fronting 20+ providers with scoped keys, rate limits, verified Anthropic prompt caching, outbound credential firewall, and three-arm noise-floor evaluation | Python, Flask, Cloudflare Workers, PostgreSQL, Docker |
-| **[blade-kde-setup](https://github.com/ALikesToCode/blade-kde-setup)** | Runtime stability controls: recorded 46,856 coding-agent runs from Oct 4 to Nov 22, 2026 and 11,999 thread creations from Sep 17 to Nov 22, 2026; per-project MCP scoping and shared HTTP code-review server after duplicate stdio processes used ~27 GB, safe merged-worktree pruner (185 worktrees / ~210 GB first run; 1,569 worktrees and 2,094 branches through Nov 22, 2026), and flock test-slot locking | Python, Bash, Linux, MCP |
-| **[CounterLab](https://github.com/ALikesToCode/CounterLab)** | Belief debugger for ML evaluation mistakes: state a claim, lock a prediction, run controlled experiments on static notebook evidence, and score with a frozen verifier | TypeScript, Cloudflare Workers |
-| **[ride-demand-mlops](https://github.com/ALikesToCode/ride-demand-mlops)** | End-to-end ride-demand forecasting pipeline (solo, CI green): holdout RMSE 70.6 vs 114.8 seasonal baseline (38.5% better) | Python, MLflow, Docker, GitHub Actions |
-| **[Wunder Fund Alpha Connectome](https://github.com/ALikesToCode/wnn-connectome)** | Reached 116th of 5,840 on the Nov 17, 2026 public leaderboard snapshot (top 2.0%; 0.665 vs 0.594 baseline, weighted Pearson); distilled causal 227K-param GRU exported to PyTorch-free NumPy/Numba (16 to 18 µs/row locally; the two-GRU submission scored in 37.5 min on the 39.4M-row test set within 60-min, 1-core, and 20 MB limits) | Python, PyTorch, NumPy, Numba |
+[Read the benchmark and disputed cases](https://github.com/ALikesToCode/UntilProven/blob/main/benchmark/REPORT.md) · [Inspect the results](https://github.com/ALikesToCode/UntilProven/blob/main/benchmark/records/full/results.md)
 
-**Open source:** Maintain the **[Event Calendar widget for KDE Plasma 6](https://github.com/ALikesToCode/plasma-applet-eventcalendar)** (99 stars, 11 forks, Dec 2026): merged 7 PRs from 6 external contributors (including an OAuth PKCE fix), closed 20+ issues, and shipped a Qt 6.12 fix confirmed by an outside tester.
+## Systems I build and run
 
----
+**[MultiLLM-Proxy](https://github.com/ALikesToCode/MultiLLM-Proxy) · Python, Flask, Cloudflare Workers**
 
-## Production software for public education
+I built a gateway for 25 model providers. If one provider fails, the gateway can switch to another before the first response token reaches the caller. Once streaming starts, it keeps the answer with one provider.
 
-Technical Lead and sole software engineer behind Kolbro Group Pvt. Ltd.'s core web and mobile platforms for Samagra Shiksha, Himachal Pradesh, whose state contract has been extended three times through FY 2026-27.
+**[SAARTHI](https://www.abhyu.in/work/saarthi) · TypeScript, PostgreSQL, Flutter**
 
-| 66,000 | 114,000+ | 4,772 | 316 / 351 |
-|:---:|:---:|:---:|:---:|
-| Teachers scoped across Himachal Pradesh's SAARTHI assessment platform | Submitted teacher answers on SAARTHI (Nov 2026 dashboard; Oct 2026 snapshot: 8,520 banked questions) | School heads trained in Dec 2025 (programme final report). Samarth handles participant registration and certification. | Automated security-scan findings fixed and verified across three live government apps (SAARTHI suite: 5,342 tests passing) |
+By November 2026, teachers had submitted over 114,000 answers on the web and Android platform I built. We piloted the assessment and a bilingual AI coach with 100 teachers. The case study covers the privacy checks and the load test that broke the home screen.
 
-- **[SAARTHI](https://saarthi.hp-projectprerna.com/):** Web (Next.js, TypeScript, Prisma, PostgreSQL/Supabase, Cloudflare Containers) and Android (Flutter, 1K+ Google Play downloads) teacher competency platform with SCERT-vetted content (777 pages, 2,544 items), 16x SQL review-allocation speedup (338 ms to 21 ms at 30 concurrent clients in local PostgreSQL), ~1,000 concurrent users on the baseline assessment in an off-production load test, and a feature-flagged multilingual AI teacher coach.
-- **Samarth, Manthan, and portals:** Built Samarth (registration and certification portal), Teaching-Learning Materials (TLM) Lab, and lesson-plan portals; led technology and publishing for Manthan (STARS training-needs assessment app, 5K+ Google Play downloads).
+## Machine learning and open source
 
----
+**[Order book forecasting](https://github.com/ALikesToCode/wnn-connectome/blob/main/TECHNICAL_REPORT.md)**
 
-## Stack
+I trained a recurrent model in PyTorch, then rewrote inference in NumPy and Numba. The challenge was to score 39.4 million rows on one CPU core in under an hour.
 
-- **Languages:** Python, TypeScript, SQL, Dart
-- **Web, Mobile, and Testing:** Next.js, Node.js, Flask, Flutter, WebRTC, Playwright, Jest, Vitest
-- **Data and Infra:** PostgreSQL, Supabase, Prisma, Docker, Cloudflare Workers/Containers/SFU, Atlassian Forge, GitHub Actions, Linux
-- **AI and Evals:** OpenAI/Anthropic APIs, Claude Code hooks, MCP, PyTorch, NumPy/Numba, Inspect AI, ControlArena
+**[Event Calendar for KDE Plasma 6](https://github.com/ALikesToCode/plasma-applet-eventcalendar)**
 
-Contact: **[talksto@abhyu.in](mailto:talksto@abhyu.in)**
+I maintain the Plasma 6 port and have merged seven pull requests from six outside contributors.
