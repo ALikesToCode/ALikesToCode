@@ -12,9 +12,14 @@ I fine-tuned LFM2.5-2.6B with a rank-32 LoRA adapter across the linear layers. I
 
 Two epochs took 225 optimiser steps. I merged the adapter and exported a 4-bit and an 8-bit build for LiteRT-LM. The files were 1.53 GB and 2.80 GB respectively.
 
-| Optimiser step | 0 | 50 | 100 | 150 | 200 | 225 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Held-out loss per target token | 2.698 | 2.126 | 2.073 | 2.056 | 2.047 | 2.047 |
+| Optimiser step | Held-out loss |
+| ---: | ---: |
+| 0 | 2.698 |
+| 50 | 2.126 |
+| 100 | 2.073 |
+| 150 | 2.056 |
+| 200 | 2.047 |
+| 225 | 2.047 |
 
 I also asked a judge model to pick the better reply for each of 47 prompts. I showed it each pair twice, reversing the order the second time. The fine-tune won **79 of 94 votes**.
 
