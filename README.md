@@ -4,6 +4,8 @@
 
 I lead a cross-functional team of about **150 people** in public education in Himachal Pradesh. I’m the primary author of our reports for state officials and the sole software engineer for our core platforms. I also [fine-tune language models](./fine-tuning.md) and [run distributed systems](https://github.com/ALikesToCode/MultiLLM-Proxy).
 
+**[How two passing examples hid the same bug eight times](https://www.abhyu.in/blog/two-passing-examples)** · I gave a coding agent two examples of when to delete a setting. All eight solutions passed both and deleted a saved label they should have kept. Try swapping the inputs, then [check the results of all 360 runs](https://www.abhyu.in/blog/two-passing-examples#data).
+
 ## Five live systems in public education
 
 I consult through the implementing agency for Samagra Shiksha, Himachal Pradesh. I built [SAARTHI](https://www.abhyu.in/work/saarthi) for web and Android. District officers can track completion while feedback stays private to the teacher. Teachers submitted **over 114,000 answers** by November 2026.
