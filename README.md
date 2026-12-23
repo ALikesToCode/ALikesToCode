@@ -4,6 +4,8 @@
 
 I lead a cross-functional team of about **150 people** in public education in Himachal Pradesh. I’m the primary author of our reports for state officials and the sole software engineer for our core platforms. I also [fine-tune language models](./fine-tuning.md) and [run distributed systems](https://github.com/ALikesToCode/MultiLLM-Proxy).
 
+**[Paid AI reliability review](https://www.abhyu.in/consulting?utm_source=github&utm_medium=profile&utm_campaign=ai_reliability)** · Is it safe to retry a failed stream, switch models or let an agent change customer data? I test one workflow with your engineers. You keep the regression test, run instructions and a written recommendation on whether to ship, limit the rollout or hold.
+
 **[How two passing examples hid the same bug eight times](https://www.abhyu.in/blog/two-passing-examples)** · I gave a coding agent two examples of when to delete a setting. All eight solutions passed both and deleted a saved label they should have kept. Try swapping the inputs, then [check the results of all 360 runs](https://www.abhyu.in/blog/two-passing-examples#data).
 
 ## Five live systems in public education
