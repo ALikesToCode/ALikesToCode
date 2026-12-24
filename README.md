@@ -1,42 +1,45 @@
 # ![Abhyudaya B Tharakan · Consulting, research and engineering](./signature.png)
 
-**Technical Lead & Principal Consultant** · India · [Portfolio](https://www.abhyu.in/) · [LinkedIn](https://www.linkedin.com/in/alovestocode/) · [Email](mailto:talksto@abhyu.in)
+**AI agent evaluation · Technical Lead & Principal Consultant** · India · [Portfolio](https://www.abhyu.in/) · [LinkedIn](https://www.linkedin.com/in/alovestocode/) · [Email](mailto:talksto@abhyu.in)
 
-I lead a cross-functional team of about **150 people** in public education in Himachal Pradesh. I’m the primary author of our reports for state officials and the sole software engineer for our core platforms. I also [fine-tune language models](./fine-tuning.md) and [run distributed systems](https://github.com/ALikesToCode/MultiLLM-Proxy).
+**How do we know when an AI agent has actually finished its work correctly?** Agents say "done" when they aren't. A reviewer that catches every false claim can also refuse most of the good work. I measure both mistakes, say where my own numbers are weak, and build tools from what I find.
 
-**[Paid AI reliability review](https://www.abhyu.in/consulting?utm_source=github&utm_medium=profile&utm_campaign=ai_reliability)** · Is it safe to retry a failed stream, switch models or let an agent change customer data? I test one workflow with your engineers. You keep the regression test, run instructions and a written recommendation on whether to ship, limit the rollout or hold.
+## What I've found so far
 
-**[How two passing examples hid the same bug eight times](https://www.abhyu.in/blog/two-passing-examples)** · I gave a coding agent two examples of when to delete a setting. All eight solutions passed both and deleted a saved label they should have kept. Try swapping the inputs, then [check the results of all 360 runs](https://www.abhyu.in/blog/two-passing-examples#data).
+- **[What should a rejection have to prove?](https://github.com/ALikesToCode/UntilProven/blob/main/study/burden-of-proof/REPORT.md)** When every refusal needed an input that breaks the code, a reviewing model refused 14.6% of the correct work instead of 18.1%, and it caught 70.7% of the wrong work instead of 74.9%. Asking it plainly whether the work is right did about as well.
+- **[Five coding agents said "done" in 149 of 150 runs.](https://github.com/ALikesToCode/UntilProven/blob/main/benchmark/REPORT.md)** Eleven of those failed hidden tests, or six once I removed disputed assertions. A gate with an independent reviewer stopped all eleven and also refused 110 of 138 pieces of correct work.
+- **[A model that does a job well can be bad at checking it.](https://github.com/ALikesToCode/IRAA#readme)** One small model prepared every release ticket correctly, then approved all six flawed proposals it was asked to review.
+- **[Two passing examples hid the same bug eight times.](https://www.abhyu.in/blog/two-passing-examples)** All eight solutions passed both examples and deleted a saved label they should have kept. Swap the inputs and try it.
 
-## Five live systems in public education
+Nobody outside has repeated these measurements yet. If you'd like to try, start with the first two: their raw records are public, and one command counts them again. I'd love to hear what doesn't hold.
 
-I consult through the implementing agency for Samagra Shiksha, Himachal Pradesh. I built [SAARTHI](https://www.abhyu.in/work/saarthi) for web and Android. District officers can track completion while feedback stays private to the teacher. Teachers submitted **over 114,000 answers** by November 2026.
+## The tools behind it
 
-My team developed 2,544 practice items under my direction. The state’s academic authority vetted them. I also built Samarth for training and certification, a lesson-plan portal and the TLM Lab catalogue. I lead technology and publishing for Manthan, the training-needs assessment app. [Explore the five systems and reports](https://www.abhyu.in/#state).
+| Project | What it does |
+| --- | --- |
+| [UntilProven](https://github.com/ALikesToCode/UntilProven) | Keeps a task open until someone other than the agent has seen proof for every criterion. Works as a command line, a tool server, a Claude Code hook and a Jira app |
+| [IRAA](https://github.com/ALikesToCode/IRAA) | Tests who should do a job and who should check it, on pairs of cases that look alike and need opposite actions. A pair counts only when both are right |
+| [MultiLLM-Proxy](https://github.com/ALikesToCode/MultiLLM-Proxy) | The gateway my experiments run on: one API in front of 25 model providers, with scoped keys, failover and cost records |
+| [CounterLab](https://github.com/ALikesToCode/CounterLab) | Tests a claim about a machine learning notebook: lock a prediction, run a controlled check, and let fixed code decide whether the evidence counts |
 
-## 109 experiments on one forecasting problem
+## Where it has to work
 
-I trained a model to predict price movements from an order book. The biggest gain in my 109 comparisons came from letting a teacher network see 16 rows ahead during training. The student learnt from that teacher but could only see the current and past rows.
+I lead a cross-functional team of about **150 people** in public education in Himachal Pradesh, as the primary author of our reports for state officials and the sole software engineer for our core platforms. I consult through the implementing agency for Samagra Shiksha.
 
-With one hour to process **39.4 million rows on one CPU core**, I rewrote inference for two PyTorch networks in NumPy and Numba. Sharing the feature calculations helped the pair finish in **37 minutes 32 seconds**. I ranked **116th of 5,840** on the 17 November 2026 public leaderboard.
+I built [SAARTHI](https://www.abhyu.in/work/saarthi) for web and Android, where teachers had submitted **over 114,000 answers** by November 2026. My team developed 2,544 practice items under my direction, and the state's academic authority vetted them. [See the five live systems and reports](https://www.abhyu.in/#state).
 
-[Technical article](https://www.linkedin.com/pulse/forecasting-from-anonymised-order-book-87-per-row-b-tharakan-hjjmf/) · [All 109 comparisons](https://www.abhyu.in/#writing) · [Earlier streaming engine](https://github.com/ALikesToCode/wnn-connectome/blob/main/connectome/engine.py)
+## Fine-tuning and distributed systems
 
-## Language models, from training to deployment
+- **109 experiments on one forecasting problem.** The biggest gain came from a teacher network that could see 16 rows ahead while the student saw only current and past rows. I rewrote inference for two PyTorch networks in NumPy and Numba, and they processed **39.4 million rows on one CPU core in 37 minutes 32 seconds**. 116th of 5,840 on the 17 November 2026 public leaderboard. [Article](https://www.linkedin.com/pulse/forecasting-from-anonymised-order-book-87-per-row-b-tharakan-hjjmf/) · [All comparisons](https://www.abhyu.in/#writing) · [Earlier streaming engine](https://github.com/ALikesToCode/wnn-connectome/blob/main/connectome/engine.py)
+- **On-device fine-tuning.** I trained a LoRA adapter for LFM2.5-2.6B and exported builds for phones. Loss fell and a judge model preferred the result. A separate check still flagged a broken rule in 17 of 18 replies from both models, and I held back three later candidates that failed it. [Three tests for model quality](./fine-tuning.md)
+- **Model routing.** With a five-person team I fine-tuned models that route student questions: [Qwen3-32B](https://huggingface.co/Alovestocode/router-qwen3-32b-merged) and [Gemma 3 27B](https://huggingface.co/Alovestocode/router-gemma3-merged).
+- **Distributed inference.** I built and run [MultiLLM-Proxy](https://github.com/ALikesToCode/MultiLLM-Proxy) for **25 model providers**. When two workers race for the last slot, an optional [concurrency limit](https://github.com/ALikesToCode/MultiLLM-Proxy/blob/main/docs/admission-leases.md) grants a lease that expires if the worker dies. [When a stream is safe to retry](https://github.com/ALikesToCode/MultiLLM-Proxy/blob/main/docs/stream-preflight.md)
+- **WebRTC.** For voice interviews, 12 of 110 test connections had unanswered ICE checks. Sending the offer before gathering candidates brought that to 0 of 101. [Notes](https://www.abhyu.in/#also)
 
-**On-device fine-tuning.** I trained a rank-32 LoRA adapter for LFM2.5-2.6B and exported 4-bit and 8-bit builds for phones. I wrote [three tests for model quality](./fine-tuning.md) to separate lower loss, judge preference and adherence to constraints.
+I also maintain [Event Calendar for KDE Plasma 6](https://github.com/ALikesToCode/plasma-applet-eventcalendar), where I've merged seven pull requests from six outside contributors.
 
-**Model routing.** At IIT Madras, our five-person CourseGPT team fine-tuned models to route student questions. Explore the merged [Qwen3-32B](https://huggingface.co/Alovestocode/router-qwen3-32b-merged) and [Gemma 3 27B](https://huggingface.co/Alovestocode/router-gemma3-merged) checkpoints.
+## Work with me
 
-**Distributed inference.** I built and run [MultiLLM-Proxy](https://github.com/ALikesToCode/MultiLLM-Proxy) for **25 model providers**. When two workers race for the last slot, an optional [concurrency limit](https://github.com/ALikesToCode/MultiLLM-Proxy/blob/main/docs/admission-leases.md) grants a renewable lease. If the worker dies, the lease expires. [When a stream is safe to retry](https://github.com/ALikesToCode/MultiLLM-Proxy/blob/main/docs/stream-preflight.md)
+**[AI reliability review](https://www.abhyu.in/consulting?utm_source=github&utm_medium=profile&utm_campaign=ai_reliability)** (paid). I test one workflow with your engineers before you switch models or let an agent act for a customer. You keep the regression test and a written recommendation to ship, limit the rollout or hold.
 
-## How I test systems
-
-- **[Coding agents](https://github.com/ALikesToCode/UntilProven/blob/main/benchmark/REPORT.md).** I tracked [46,856 runs](https://www.abhyu.in/#fleet) across my work. In a separate benchmark, 149 of 150 runs claimed success. Eleven of those failed hidden tests. Removing disputed assertions left six failures on the same submissions.
-- **[WebRTC](https://www.abhyu.in/#also).** I built Vettara for voice interviews. In interleaved Chromium trials with relay routes available, **12 of 110 connections** had unanswered ICE checks. When I sent the offer before gathering candidates, that fell to **0 of 101**.
-
-## More of my work
-
-For my [Bhilai Steel Plant capstone](https://www.abhyu.in/#also), I traced a rolling stand failure in load data. I also maintain [Event Calendar for KDE Plasma 6](https://github.com/ALikesToCode/plasma-applet-eventcalendar) and have merged seven pull requests from six outside contributors.
-
-[Email me](mailto:talksto@abhyu.in) about technical leadership, research engineering or advisory work.
+[Email me](mailto:talksto@abhyu.in) about research engineering, technical leadership or advisory work.
