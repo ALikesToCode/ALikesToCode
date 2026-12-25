@@ -8,6 +8,7 @@
 
 - **[What should a rejection have to prove?](https://github.com/ALikesToCode/UntilProven/blob/main/study/burden-of-proof/REPORT.md)** When every refusal needed an input that breaks the code, a reviewing model refused 14.6% of the correct work instead of 18.1%, and it caught 70.7% of the wrong work instead of 74.9%. Asking it plainly whether the work is right did about as well.
 - **[Five coding agents said "done" in 149 of 150 runs.](https://github.com/ALikesToCode/UntilProven/blob/main/benchmark/REPORT.md)** Eleven of those failed hidden tests, or six once I removed disputed assertions. A gate with an independent reviewer stopped all eleven and also refused 110 of 138 pieces of correct work.
+- **[Twelve fresh chats agreed on the same wrong answer.](https://www.abhyu.in/blog/wrong-twelve-times)** I asked Claude Opus 5.6 to copy one feature of bash 5.3. All twelve functions followed version 5.2, and every reply said it was sure. The slip is small, 18 of 19,998 test words, but asking again would never have shown it.
 - **[A model that does a job well can be bad at checking it.](https://github.com/ALikesToCode/IRAA#readme)** One small model prepared every release ticket correctly, then approved all six flawed proposals it was asked to review.
 - **[Two passing examples hid the same bug eight times.](https://www.abhyu.in/blog/two-passing-examples)** All eight solutions passed both examples and deleted a saved label they should have kept. Swap the inputs and try it.
 
