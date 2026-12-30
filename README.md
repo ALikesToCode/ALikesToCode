@@ -6,9 +6,9 @@ When should a coding agent be allowed to say “done”? I build systems that ch
 
 ## Two results worth checking
 
-**[A reviewer can catch every failure by refusing almost everything.](https://github.com/ALikesToCode/UntilProven/blob/main/benchmark/REPORT.md)** Five agents claimed success in 149 of 150 runs. Eleven of those claims failed hidden tests. A separate reviewer caught all eleven and also rejected 110 of the 138 solutions that passed. Five of the eleven failures depended on requirements I found debatable.
+**[What did it cost to catch eleven failures?](https://github.com/ALikesToCode/UntilProven/blob/main/benchmark/REPORT.md)** Five agents claimed success in 149 of 150 runs. Eleven of those claims failed hidden tests. The independent review gate stopped all eleven and also rejected 110 of the 138 solutions that passed. One of those 110 stopped before review because its evidence file was unreadable. Five of the eleven failures depended on requirements I found debatable.
 
-**[What if the reviewer has to show a failing input?](https://github.com/ALikesToCode/UntilProven/blob/main/study/burden-of-proof/REPORT.md)** Across 749 submissions, the share of passing work rejected fell from 18.1% to 14.6% on the paired comparison. The share of failing work caught also fell, from 74.9% to 70.7%. A plain question about correctness did about as well as requiring proof. How you count missing answers matters.
+**[What if the reviewer has to show a failing input?](https://github.com/ALikesToCode/UntilProven/blob/main/study/burden-of-proof/REPORT.md)** The study covered 749 submissions. In the paired comparison, the gate rejected 14.6% of 469 passing submissions, down from 18.1%. It caught 70.7% of 248 failing submissions, down from 74.9%. A plain question about correctness did about as well as requiring proof. How you count missing answers matters.
 
 ## Reproduce the work
 
